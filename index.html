@@ -273,7 +273,6 @@
                     </div>
                     <div>
                         <h3 class="font-bold uppercase tracking-wide text-sm">Instagram</h3>
-                        <p class="text-xs text-zinc-500">@mohid_xiz</p>
                     </div>
                 </div>
                 <div class="social-content text-zinc-600 group-hover:text-white transition-colors">
@@ -289,7 +288,6 @@
                     </div>
                     <div>
                         <h3 class="font-bold uppercase tracking-wide text-sm">TikTok</h3>
-                        <p class="text-xs text-zinc-500">@mohid_xiz</p>
                     </div>
                 </div>
                 <div class="social-content text-zinc-600 group-hover:text-white transition-colors">
@@ -305,7 +303,6 @@
                     </div>
                     <div>
                         <h3 class="font-bold uppercase tracking-wide text-sm">Snapchat</h3>
-                        <p class="text-xs text-zinc-500">Daily lifestyle</p>
                     </div>
                 </div>
                 <div class="social-content text-zinc-600 group-hover:text-white transition-colors">
@@ -321,7 +318,6 @@
                     </div>
                     <div>
                         <h3 class="font-bold uppercase tracking-wide text-sm">WhatsApp</h3>
-                        <p class="text-xs text-zinc-500">Chat with me</p>
                     </div>
                 </div>
                 <div class="social-content text-zinc-600 group-hover:text-white transition-colors">
@@ -351,7 +347,7 @@
         </button>
 
         <footer class="mt-12 text-zinc-700 text-xs text-center uppercase tracking-widest">
-            &copy; 2024 Mohid Tariq Inc.<br>
+            &copy; 2026 Mohid Tariq Inc.<br>
             All Rights Reserved.
         </footer>
 
@@ -371,19 +367,21 @@
 
         // Copy Link Functionality
         function copyLink() {
-            // In a real scenario, this copies the URL
+            const profileUrl = 'https://testuser-xyz.github.io/mohid/';
             const btn = document.querySelector('button');
             const originalText = btn.innerHTML;
             
-            btn.innerHTML = 'LINK COPIED <i class="fas fa-check ml-2"></i>';
-            btn.classList.add('bg-green-600', 'text-black');
-            btn.classList.remove('bg-red-600', 'text-white');
-            
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.classList.remove('bg-green-600', 'text-black');
-                btn.classList.add('bg-red-600', 'text-white');
-            }, 2000);
+            navigator.clipboard.writeText(profileUrl).then(() => {
+                btn.innerHTML = 'LINK COPIED <i class="fas fa-check ml-2"></i>';
+                btn.classList.add('bg-green-600', 'text-black');
+                btn.classList.remove('bg-red-600', 'text-white');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('bg-green-600', 'text-black');
+                    btn.classList.add('bg-red-600', 'text-white');
+                }, 2000);
+            });
         }
 
         // Add 3D Tilt Effect to cards on Mouse Move (Desktop only)
